@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tasnu ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #main-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-width: 400px;
+            position: relative;
+        }
+
+        h1 { color: #d00000; margin-bottom: 20px; }
+        p { font-size: 1.2rem; color: #555; }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; font-weight: bold; }
+        #noBtn { background-color: #ced4da; color: #333; position: absolute; }
+
+        /* Heart Balloons Animation */
+        .balloon {
+            position: absolute;
+            color: #ff758f;
+            font-size: 30px;
+            user-select: none;
+            z-index: 1;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) translateX(0); opacity: 1; }
+            100% { transform: translateY(-20vh) translateX(50px); opacity: 0; }
+        }
+
+        #success-msg { display: none; }
+        .heart-icon { font-size: 50px; color: #ff4d6d; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <div id="question-section">
+            <h1>Hi Tasnu! ❤️</h1>
+            <p>Will you be my Valentine?</p>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="showSuccess()">Yes</button>
+                <button id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="success-msg">
+            <h1>I knew you'd say yes! 😉</h1>
+            <p>Can't wait to see you, Tasnu.</p>
+            <p><strong>📍 [Hotel Name]</strong><br>📅 Today at [Time]</p>
+            <div class="heart-icon">❤️</div>
+            <p style="font-size: 0.9rem; color: #888;">Love, Nafid</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating heart balloons
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.innerHTML = '🎈'; // You can change this to '❤️' if preferred
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(balloon);
+            
+            setTimeout(() => { balloon.remove(); }, 6000);
+        }
+        setInterval(createBalloon, 500);
+
+        // Make the "No" button run away
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Show the success message
+        function showSuccess() {
+            document.getElementById('question-section').style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+            
+            // Add extra celebration hearts
+            for(let i=0; i<20; i++) {
+                setTimeout(createBalloon, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
